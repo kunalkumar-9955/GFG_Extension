@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFGHub – Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <div class="page-container">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="../assets/icons/icon32.png" alt="GFGHub" width="28" height="28" />
+        <span>GFGHub</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#github" class="nav-link active" data-section="github">
+          <span class="nav-icon">🔗</span> GitHub Account
+        </a>
+        <a href="#repository" class="nav-link" data-section="repository">
+          <span class="nav-icon">📁</span> Repository
+        </a>
+        <a href="#sync" class="nav-link" data-section="sync">
+          <span class="nav-icon">⚡</span> Sync Settings
+        </a>
+        <a href="#advanced" class="nav-link" data-section="advanced">
+          <span class="nav-icon">⚙️</span> Advanced
+        </a>
+      </nav>
+      <div class="sidebar-version" id="extension-version">v1.0.0</div>
+    </aside>
+
+    <!-- ── Main Content ────────────────────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- ── GitHub Account Section ─────────────────────────────────────── -->
+      <section class="settings-section" id="section-github">
+        <div class="section-header">
+          <h1 class="section-title">GitHub Account</h1>
+          <p class="section-description">Connect your GitHub account to enable automatic syncing.</p>
+        </div>
+
+        <!-- Connected state -->
+        <div class="card hidden" id="card-connected">
+          <div class="account-row">
+            <img class="account-avatar" id="opt-avatar" src="" alt="avatar" />
+            <div class="account-details">
+              <div class="account-name" id="opt-username">—</div>
+              <div class="account-email" id="opt-email">—</div>
+            </div>
+            <div class="status-badge connected">✓ Connected</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-danger" id="btn-opt-disconnect">Disconnect GitHub</button>
+          </div>
+        </div>
+
+        <!-- Not connected state -->
+        <div class="card" id="card-not-connected">
+          <div class="card-body">
+            <p class="card-text">Connect your GitHub account to start syncing solutions.</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" id="btn-opt-connect">
+                Connect with GitHub OAuth
+              </button>
+              <button class="btn btn-secondary" id="btn-opt-pat">
+                Use Personal Access Token
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAT input form -->
+        <div class="card hidden" id="card-pat">
+          <h3 class="card-title">Personal Access Token</h3>
+          <p class="card-text">
+            Create a token with <code>repo</code> scope at
+            <a href="https://github.com/settings/tokens" target="_blank">github.com/settings/tokens</a>
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="opt-pat-input">Token</label>
+            <input
+              type="password"
+              id="opt-pat-input"
+              class="form-input"
+              placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+              autocomplete="off"
+            />
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btn-opt-pat-save">Connect</button>
+            <button class="btn btn-secondary" id="btn-opt-pat-cancel">Cancel</button>
+          </div>
+          <p class="form-error" id="opt-pat-error"></p>
+        </div>
+      </section>
+
+      <!-- ── Repository Section ─────────────────────────────────────────── -->
+      <section class="settings-section hidden" id="section-repository">
+        <div class="section-header">
+          <h1 class="section-title">Repository</h1>
+          <p class="section-description">Select or create the repository where solutions will be synced.</p>
+        </div>
+
+        <div class="card" id="card-repo-setup">
+          <div class="form-group">
+            <label class="form-label" for="repo-select">Select Repository</label>
+            <div class="select-row">
+              <select id="repo-select" class="form-select">
+                <option value="">— Select a repository —</option>
+              </select>
+              <button class="btn btn-secondary" id="btn-refresh-repos">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="form-divider">or</div>
+
+          <div class="form-group">
+            <label class="form-label" for="new-repo-name">Create New Repository</label>
+            <input type="text" id="new-repo-name" class="form-input" placeholder="GeeksForGeeks-Solutions" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="new-repo-desc">Description (optional)</label>
+            <input type="text" id="new-repo-desc" class="form-input" placeholder="My GFG solutions" />
+          </div>
+          <div class="form-group">
+            <label class="toggle-label-row">
+              <span>Private Repository</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="new-repo-private" />
+                <span class="toggle-slider"></span>
+              </label>
+            </label>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btn-save-repo">Save Repository</button>
+            <button class="btn btn-secondary" id="btn-create-repo">Create New</button>
+          </div>
+          <p class="form-error" id="repo-error"></p>
+        </div>
+
+        <div class="card" id="card-branch">
+          <h3 class="card-title">Branch</h3>
+          <div class="form-group">
+            <label class="form-label" for="branch-select">Target Branch</label>
+            <select id="branch-select" class="form-select">
+              <option value="main">main</option>
+              <option value="master">master</option>
+            </select>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btn-save-branch">Save Branch</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Sync Settings Section ──────────────────────────────────────── -->
+      <section class="settings-section hidden" id="section-sync">
+        <div class="section-header">
+          <h1 class="section-title">Sync Settings</h1>
+          <p class="section-description">Configure how solutions are synced to GitHub.</p>
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Auto Sync</div>
+              <div class="setting-desc">Automatically sync accepted solutions</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-autosync" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Include README</div>
+              <div class="setting-desc">Generate a README.md for each problem</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-readme" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Notifications</div>
+              <div class="setting-desc">Show browser notifications on sync</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-notifications" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="form-group" style="padding-top: 8px; border-top: 1px solid var(--color-border); margin-top: 4px;">
+            <label class="form-label" for="setting-folder">Folder Structure</label>
+            <select id="setting-folder" class="form-select">
+              <option value="difficulty">By Difficulty (Easy/Medium/Hard)</option>
+              <option value="flat">Flat (Problem name only)</option>
+            </select>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btn-save-sync">Save Settings</button>
+          </div>
+        </div>
+
+        <!-- Sync History -->
+        <div class="card">
+          <h3 class="card-title">Sync History</h3>
+          <div class="history-list" id="history-list">
+            <div class="muted">Loading…</div>
+          </div>
+          <div class="card-actions" style="margin-top: 8px;">
+            <button class="btn btn-danger" id="btn-clear-history">Clear History</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Advanced Section ───────────────────────────────────────────── -->
+      <section class="settings-section hidden" id="section-advanced">
+        <div class="section-header">
+          <h1 class="section-title">Advanced</h1>
+          <p class="section-description">Debug and troubleshooting options.</p>
+        </div>
+
+        <div class="card">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-label">Debug Logging</div>
+              <div class="setting-desc">Enable verbose console logging for troubleshooting</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="setting-debug" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="card-actions" style="margin-top: 8px; border-top: 1px solid var(--color-border); padding-top: 12px;">
+            <button class="btn btn-secondary" id="btn-retry-pending">Retry Failed Syncs</button>
+            <button class="btn btn-danger" id="btn-clear-all">Clear All Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ── Toast ────────────────────────────────────────────────────────────── -->
+  <div class="toast hidden" id="opt-toast"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
